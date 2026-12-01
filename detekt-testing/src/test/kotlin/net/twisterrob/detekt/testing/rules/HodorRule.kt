@@ -1,6 +1,7 @@
 package net.twisterrob.detekt.testing.rules
 
 import com.intellij.psi.PsiElement
+import dev.detekt.api.AutoCorrectable
 import dev.detekt.api.Config
 import dev.detekt.api.Entity
 import dev.detekt.api.Finding
@@ -17,7 +18,7 @@ internal class HodorRule(
 ) : Rule(
 	config = config,
 	description = "Hodor hodor, hodor.",
-) {
+), AutoCorrectable {
 
 	private val replacement: String by config("hodor")
 

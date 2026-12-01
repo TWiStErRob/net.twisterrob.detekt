@@ -17,5 +17,6 @@ dependencies {
 	api(libs.detekt.rules.performance)
 	api(libs.detekt.rules.potentialBugs)
 	api(libs.detekt.rules.ruleAuthors)
+	api(libs.detekt.rules.standardLibrary)
 	api(libs.detekt.rules.style)
 }
