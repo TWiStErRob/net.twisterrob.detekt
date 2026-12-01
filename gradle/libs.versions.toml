@@ -44,6 +44,7 @@ detekt-rules-naming = { module = "dev.detekt:detekt-rules-naming", version.ref =
 detekt-rules-performance = { module = "dev.detekt:detekt-rules-performance", version.ref = "detekt" }
 detekt-rules-potentialBugs = { module = "dev.detekt:detekt-rules-potential-bugs", version.ref = "detekt" }
 detekt-rules-ruleAuthors = { module = "dev.detekt:detekt-rules-ruleauthors", version.ref = "detekt" }
+detekt-rules-standardLibrary = { module = "dev.detekt:detekt-rules-standard-library", version.ref = "detekt" }
 detekt-rules-style = { module = "dev.detekt:detekt-rules-style", version.ref = "detekt" }
 
 jsr305 = { module = "com.google.code.findbugs:jsr305", version.ref = "jsr305" }
