@@ -104,6 +104,47 @@ class FixTest {
 
 			assertThat(fixedCode, equalTo(originalCode))
 		}
+
+		@Test
+		fun `autoCorrect argument overrides enabled rule config`() {
+			val originalCode = """
+				fun main() {
+					println()
+				}
+			""".trimIndent()
+
+			val fixedCode = fix<HodorRule>(
+				originalCode = originalCode,
+				config = TestConfig("autoCorrect" to true),
+				autoCorrect = false,
+			)
+
+			assertThat(fixedCode, equalTo(originalCode))
+		}
+
+		@Test
+		fun `autoCorrect argument overrides disabled rule config`() {
+			val originalCode = """
+				fun main() {
+					println()
+				}
+			""".trimIndent()
+
+			@Language("kotlin")
+			val expectedCode = """
+				fun hodor() {
+					hodor()
+				}
+			""".trimIndent()
+
+			val fixedCode = fix<HodorRule>(
+				originalCode = originalCode,
+				config = TestConfig("autoCorrect" to false),
+				autoCorrect = true,
+			)
+
+			assertThat(fixedCode, equalTo(expectedCode))
+		}
 	}
 
 	/**
@@ -111,6 +152,27 @@ class FixTest {
 	 */
 	@Nested
 	inner class `fix on rule` {
+
+		@Test
+		fun `returns modified code when autoCorrect is not configured`() {
+			val originalCode = """
+				fun main() {
+					println()
+				}
+			""".trimIndent()
+
+			@Language("kotlin")
+			val expectedCode = """
+				fun hodor() {
+					hodor()
+				}
+			""".trimIndent()
+
+			val rule = HodorRule()
+			val fixedCode = rule.fix(originalCode)
+
+			assertThat(fixedCode, equalTo(expectedCode))
+		}
 
 		@Test
 		fun `returns modified code when rule supports autoCorrect and autoCorrect is on`() {

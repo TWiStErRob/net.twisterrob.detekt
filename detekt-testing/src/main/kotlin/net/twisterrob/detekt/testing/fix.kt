@@ -22,12 +22,10 @@ public inline fun <reified T : Rule> fix(
 	@Language("kotlin") originalCode: String,
 	autoCorrect: Boolean = true,
 ): String {
-	val realConfig =
-		if (autoCorrect) {
-			CompositeConfig(lookFirst = TestConfig("autoCorrect" to true), lookSecond = config)
-		} else {
-			config
-		}
+	val realConfig = CompositeConfig(
+		lookFirst = TestConfig("autoCorrect" to autoCorrect),
+		lookSecond = config,
+	)
 
 	val rule = T::class.newInstance(realConfig)
 	return rule.fix(originalCode.trimIndent())
